@@ -1,0 +1,13 @@
+export default async function handler(req, res) {
+  if (req.method === 'POST') {
+    const { to, message } = req.body;
+    const r = await fetch(`https://graph.facebook.com/v21.0/${process.env.WHATSAPP_PHONE_ID}/messages`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${process.env.WHATSAPP_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', to: to, type: 'text', text: { body: message || 'Welcome to GLOBAL WORLD!' } })
+    });
+    const data = await r.json();
+    return res.status(200).json(data);
+  }
+  return res.status(200).json({ status: 'GLOBAL WORLD WhatsApp is LIVE!' });
+}
